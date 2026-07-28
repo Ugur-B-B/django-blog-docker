@@ -1,0 +1,52 @@
+{% extends 'blog/base.html' %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <!-- Geri Dön Butonu -->
+    <a href="/" class="btn btn-outline-dark btn-sm mb-4">
+      <i class="bi bi-arrow-left"></i> Geri Dön
+    </a>
+
+    <!-- Kapak Fotoğrafı -->
+    {% if post.image %}
+    <img
+      src="{{ post.image.url }}"
+      class="img-fluid rounded mb-4 w-100"
+      alt="{{ post.title }}"
+      style="max-height: 400px; object-fit: cover"
+    />
+    {% endif %}
+
+    <!-- Başlık -->
+    <h1 class="fw-bold mb-3">{{ post.title }}</h1>
+
+    <!-- Yazar ve Tarih -->
+    <div class="d-flex gap-3 text-muted mb-4">
+      <span> <i class="bi bi-person-circle"></i> {{ post.author }} </span>
+      <span>
+        <i class="bi bi-calendar"></i> {{ post.created_at|date:"d.m.Y" }}
+      </span>
+      <span>
+        <i class="bi bi-clock"></i> {{ post.created_at|date:"H:i" }}
+      </span>
+    </div>
+
+    <hr />
+
+    <!-- İçerik -->
+    <div class="post-content lh-lg">{{ post.content|linebreaks }}</div>
+
+    <hr />
+
+    <!-- Alt Bilgi -->
+    <div class="d-flex justify-content-between align-items-center mt-4">
+      <a href="/" class="btn btn-dark">
+        <i class="bi bi-arrow-left"></i> Tüm Yazılar
+      </a>
+      <small class="text-muted">
+        <i class="bi bi-pencil"></i>
+        Son güncelleme: {{ post.updated_at|date:"d.m.Y H:i" }}
+      </small>
+    </div>
+  </div>
+</div>
+{% endblock %}

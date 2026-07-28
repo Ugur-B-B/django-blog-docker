@@ -1,0 +1,59 @@
+{% extends 'blog/base.html' %} {% block content %}
+<div class="row">
+  <div class="col-12 mb-4">
+    <h1 class="fw-bold"><i class="bi bi-newspaper"></i> Son Yazılar</h1>
+    <hr />
+  </div>
+</div>
+
+<div class="row">
+  {% for post in posts %}
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card h-100">
+      {% if post.image %}
+      <img
+        src="{{ post.image.url }}"
+        class="card-img-top"
+        alt="{{ post.title }}"
+        style="height: 200px; object-fit: cover"
+      />
+      {% else %}
+      <div
+        class="bg-secondary text-white d-flex align-items-center justify-content-center"
+        style="height: 200px"
+      >
+        <i class="bi bi-image fs-1"></i>
+      </div>
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title fw-bold">{{ post.title }}</h5>
+        <p class="card-text text-muted">{{ post.content|truncatewords:20 }}</p>
+      </div>
+      <div
+        class="card-footer d-flex justify-content-between align-items-center"
+      >
+        <small class="text-muted">
+          <i class="bi bi-person"></i> {{ post.author }}
+        </small>
+        <small class="text-muted">
+          <i class="bi bi-calendar"></i> {{ post.created_at|date:"d.m.Y" }}
+        </small>
+      </div>
+      <div class="card-footer">
+        <a href="/post/{{ post.pk }}/" class="btn btn-dark btn-sm w-100">
+          <i class="bi bi-arrow-right"></i> Devamını Oku
+        </a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12 text-center py-5">
+    <i class="bi bi-journal-x fs-1 text-muted"></i>
+    <p class="text-muted mt-3">Henüz hiç yazı yok.</p>
+    <a href="/admin" class="btn btn-dark">
+      <i class="bi bi-plus-circle"></i> İlk Yazıyı Ekle
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
