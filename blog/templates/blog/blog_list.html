@@ -1,0 +1,79 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row mb-4">
+  <div class="col-12">
+    <h1 class="fw-bold mb-3">All Articles</h1>
+    <p class="text-muted lead">Browse our complete collection of stories and insights.</p>
+    <hr>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="row">
+      {% for post in posts %}
+      <div class="col-md-6 mb-4">
+        <div class="post-card card h-100">
+          {% if post.image %}
+          <img src="{{ post.image.url }}" alt="{{ post.title }}">
+          {% else %}
+          <img src="{% static 'images/Herobanner.jpg' %}" alt="default">
+          {% endif %}
+          <div class="card-body">
+            {% if post.category %}
+            <span class="category-badge text-primary">
+              <i class="{{ post.category.icon }}"></i> {{ post.category.name }}
+            </span>
+            {% endif %}
+            <h5 class="fw-bold mt-2">{{ post.title }}</h5>
+            <p class="text-muted small">{{ post.content|truncatewords:15 }}</p>
+            <div class="d-flex justify-content-end mt-3">
+              <a href="/post/{{ post.pk }}/" class="read-more">
+                Read more <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <i class="fa-solid fa-book-open fa-3x text-muted"></i>
+        <p class="text-muted mt-3">No posts yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="sidebar-card">
+      <h5><i class="fa-solid fa-list text-primary"></i> Categories</h5>
+      {% for category in categories %}
+      <div class="category-item">
+        <span><i class="{{ category.icon }} text-primary"></i> {{ category.name }}</span>
+        <span class="category-count">{{ category.post_set.count }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="sidebar-card">
+      <h5><i class="fa-solid fa-clock text-primary"></i> Recent Posts</h5>
+      {% for post in recent_posts %}
+      <div class="d-flex gap-3 mb-3">
+        {% if post.image %}
+        <img src="{{ post.image.url }}" class="recent-post-img" alt="{{ post.title }}">
+        {% else %}
+        <img src="{% static 'images/Herobanner.jpg' %}" class="recent-post-img" alt="default">
+        {% endif %}
+        <div>
+          <a href="/post/{{ post.pk }}/" class="read-more small fw-bold">{{ post.title|truncatewords:5 }}</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

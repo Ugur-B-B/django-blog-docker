@@ -1,0 +1,117 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row mb-4">
+  <div class="col-12">
+    <h1 class="fw-bold mb-3">Get In Touch</h1>
+    <p class="text-muted lead">Have a question or want to work together? Send us a message.</p>
+    <hr>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+
+    {% if messages %}
+      {% for message in messages %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fa-solid fa-circle-check"></i> {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h4 class="fw-bold mb-4">Send a Message</h4>
+        <form method="post">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Name</label>
+              <input type="text" name="name" class="form-control" placeholder="Your name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Email</label>
+              <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Subject</label>
+            <input type="text" name="subject" class="form-control" placeholder="What is this about?" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Message</label>
+            <textarea name="message" class="form-control" rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm text-center h-100">
+          <div class="card-body p-4">
+            <i class="fa-solid fa-envelope fs-2 text-primary mb-3"></i>
+            <h6 class="fw-bold">Email</h6>
+            <p class="text-muted small mb-0">info@blogsphere.com</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm text-center h-100">
+          <div class="card-body p-4">
+            <i class="fa-solid fa-phone fs-2 text-primary mb-3"></i>
+            <h6 class="fw-bold">Phone</h6>
+            <p class="text-muted small mb-0">+49 123 456 789</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm text-center h-100">
+          <div class="card-body p-4">
+            <i class="fa-solid fa-location-dot fs-2 text-primary mb-3"></i>
+            <h6 class="fw-bold">Location</h6>
+            <p class="text-muted small mb-0">Worms, Germany</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="col-lg-4">
+    <div class="sidebar-card">
+      <h5><i class="fa-solid fa-list text-primary"></i> Categories</h5>
+      {% for category in categories %}
+      <div class="category-item">
+        <span><i class="{{ category.icon }} text-primary"></i> {{ category.name }}</span>
+        <span class="category-count">{{ category.post_set.count }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="sidebar-card">
+      <h5><i class="fa-solid fa-clock text-primary"></i> Recent Posts</h5>
+      {% for post in recent_posts %}
+      <div class="d-flex gap-3 mb-3">
+        {% if post.image %}
+        <img src="{{ post.image.url }}" class="recent-post-img" alt="{{ post.title }}">
+        {% else %}
+        <img src="{% static 'images/Herobanner.jpg' %}" class="recent-post-img" alt="default">
+        {% endif %}
+        <div>
+          <a href="/post/{{ post.pk }}/" class="read-more small fw-bold">{{ post.title|truncatewords:5 }}</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

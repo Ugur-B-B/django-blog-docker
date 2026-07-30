@@ -15,6 +15,7 @@ services:
     volumes:
       - static_files:/app/staticfiles
       - media_files:/app/media
+      - ./blog:/app/blog
     env_file:
       - .env
     depends_on:

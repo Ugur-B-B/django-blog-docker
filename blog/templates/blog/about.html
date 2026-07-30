@@ -1,0 +1,144 @@
+{% extends 'blog/base.html' %} {% load static %} {% block content %}
+
+<!-- Page Header -->
+<div class="row mb-5">
+  <div class="col-12">
+    <h1 class="fw-bold mb-3">About BlogSphere</h1>
+    <p class="text-muted lead">
+      Stories that inspire, knowledge that empowers.
+    </p>
+    <hr />
+  </div>
+</div>
+
+<div class="row">
+  <!-- Main Content -->
+  <div class="col-lg-8">
+    <img
+      src="{% static 'images/about.jpg' %}"
+      class="img-fluid rounded mb-4 w-100"
+      alt="About"
+      style="max-height: 350px; object-fit: cover"
+    />
+
+    <h4 class="fw-bold mb-3">Who We Are</h4>
+    <p class="text-muted">
+      BlogSphere is a modern publishing platform built for curious minds. We
+      bring together writers, thinkers, and creators who share a passion for
+      quality content across technology, travel, lifestyle, and education.
+    </p>
+
+    <h4 class="fw-bold mb-3 mt-4">Our Mission</h4>
+    <p class="text-muted">
+      We believe knowledge should be accessible, engaging, and beautifully
+      presented. Every article we publish is crafted to inform, inspire, and
+      spark meaningful conversations.
+    </p>
+
+    <h4 class="fw-bold mb-3 mt-4">What We Cover</h4>
+    <div class="row mt-4">
+      <div class="col-md-6 mb-3">
+        <div class="d-flex gap-3">
+          <i class="fa-solid fa-microchip fs-3 text-primary"></i>
+          <div>
+            <h6 class="fw-bold mb-1">Technology</h6>
+            <p class="text-muted small mb-0">
+              AI, software, and the future of tech.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="d-flex gap-3">
+          <i class="fa-solid fa-plane fs-3 text-primary"></i>
+          <div>
+            <h6 class="fw-bold mb-1">Travel</h6>
+            <p class="text-muted small mb-0">Destinations worth discovering.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="d-flex gap-3">
+          <i class="fa-solid fa-heart fs-3 text-primary"></i>
+          <div>
+            <h6 class="fw-bold mb-1">Lifestyle</h6>
+            <p class="text-muted small mb-0">
+              Habits for a healthier, better life.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="d-flex gap-3">
+          <i class="fa-solid fa-graduation-cap fs-3 text-primary"></i>
+          <div>
+            <h6 class="fw-bold mb-1">Education</h6>
+            <p class="text-muted small mb-0">Learning that lasts a lifetime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-light rounded p-4 mt-4">
+      <h5 class="fw-bold mb-3">Built With</h5>
+      <div class="d-flex flex-wrap gap-3">
+        <span class="badge bg-primary px-3 py-2"
+          ><i class="fa-brands fa-python"></i> Django</span
+        >
+        <span class="badge bg-primary px-3 py-2"
+          ><i class="fa-brands fa-docker"></i> Docker</span
+        >
+        <span class="badge bg-primary px-3 py-2"
+          ><i class="fa-solid fa-database"></i> PostgreSQL</span
+        >
+        <span class="badge bg-primary px-3 py-2"
+          ><i class="fa-solid fa-server"></i> Nginx</span
+        >
+        <span class="badge bg-primary px-3 py-2"
+          ><i class="fa-brands fa-bootstrap"></i> Bootstrap</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="col-lg-4">
+    <div class="sidebar-card">
+      <h5><i class="fa-solid fa-list text-primary"></i> Categories</h5>
+      {% for category in categories %}
+      <div class="category-item">
+        <span><i class="{{ category.icon }} text-primary"></i> {{ category.name }}</span>
+        <span class="category-count">{{ category.post_set.count }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="sidebar-card">
+      <h5><i class="fa-solid fa-clock text-primary"></i> Recent Posts</h5>
+      {% for post in recent_posts %}
+      <div class="d-flex gap-3 mb-3">
+        {% if post.image %}
+        <img
+          src="{{ post.image.url }}"
+          class="recent-post-img"
+          alt="{{ post.title }}"
+        />
+        {% else %}
+        <img
+          src="{% static 'images/Herobanner.jpg' %}"
+          class="recent-post-img"
+          alt="default"
+        />
+        {% endif %}
+        <div>
+          <a href="/post/{{ post.pk }}/" class="read-more small fw-bold"
+            >{{ post.title|truncatewords:5 }}</a
+          >
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
