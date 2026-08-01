@@ -10,6 +10,21 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: blogdb
+          POSTGRES_USER: bloguser
+          POSTGRES_PASSWORD: blogpass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -26,6 +41,17 @@ jobs:
 
       - name: Run Django checks
         run: python manage.py check
+        env:
+          SECRET_KEY: test-secret-key
+          DEBUG: "True"
+          DB_NAME: blogdb
+          DB_USER: bloguser
+          DB_PASSWORD: blogpass
+          DB_HOST: localhost
+          DB_PORT: 5432
+
+      - name: Run tests
+        run: python manage.py test
         env:
           SECRET_KEY: test-secret-key
           DEBUG: "True"
